@@ -1,0 +1,13 @@
+{
+  "_note": "sapi.read(\"user\", \"daily:state\", peer_id, fn). found, value and version are copied from body to the top of the table. value is the stored value as a table.",
+  "ok": true,
+  "status": 200,
+  "found": true,
+  "value": { "v": 7, "last": 20454, "streak": 3, "best": 3, "disp": { "free_chest": 1767200000 } },
+  "version": 7,
+  "body": {
+    "found": true,
+    "value": { "v": 7, "last": 20454, "streak": 3, "best": 3, "disp": { "free_chest": 1767200000 } },
+    "version": 7
+  }
+}

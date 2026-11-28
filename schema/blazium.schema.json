@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/blazium-games/scripted_lobby_examples/blob/master/schema/blazium.schema.json",
+  "title": "Blazium lobby pack manifest (blazium.json)",
+  "description": "Optional manifest at the root of a lobby pack zip, at most 16 KiB. The engine reads only data, boards, uses and http. It does not read a name, version, entry point, plan or channel from this file: the plan and channel come from the signed load request. This schema is stricter than the engine, which ignores unknown fields: it rejects them so that a typo is caught.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint. Ignored by the engine."
+    },
+    "data": {
+      "type": "object",
+      "description": "Which persistent data scopes the pack reads and writes. A write grant also allows reads of that scope. \"game\" is another spelling of \"global\".",
+      "additionalProperties": false,
+      "properties": {
+        "read": { "$ref": "#/$defs/scopeList" },
+        "write": { "$ref": "#/$defs/scopeList" }
+      }
+    },
+    "boards": {
+      "type": "array",
+      "description": "Names of the leaderboards the pack may use with board(name). At most 16.",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 64 }
+    },
+    "uses": {
+      "type": "array",
+      "description": "Optional modules the pack calls: config (config.get), secrets (secrets.get), sapi (sapi.call and sapi.read), http (system.http_request).",
+      "uniqueItems": true,
+      "items": { "enum": ["config", "secrets", "sapi", "http"] }
+    },
+    "http": {
+      "type": "object",
+      "description": "Outbound HTTPS allow list for system.http_request.",
+      "additionalProperties": false,
+      "required": ["allow"],
+      "properties": {
+        "allow": {
+          "type": "array",
+          "description": "Host names only: no scheme, port or path. A leading \"*.\" matches any subdomain. At most 32.",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(\\*\\.)?(?!.*\\.\\.)[A-Za-z0-9-]([A-Za-z0-9.-]{0,251}[A-Za-z0-9-])?$"
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "required": ["uses"],
+    "properties": { "uses": { "contains": { "const": "http" } } }
+  },
+  "then": {
+    "required": ["http"],
+    "properties": {
+      "http": { "properties": { "allow": { "minItems": 1 } } }
+    }
+  },
+  "$defs": {
+    "scopeList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["game", "global", "channel", "user", "lobby"] }
+    }
+  }
+}

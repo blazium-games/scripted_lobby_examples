@@ -1,0 +1,24 @@
+{
+  "_note": "The table the sapi.call callback receives after sapi.call(\"daily\", { action = \"claim\", user = id }, fn). body is the logic's reply: the router envelope with ok, data, server_time and state_version. ok is true for any 2xx status. The callback has a 20 ms budget and no calling player.",
+  "ok": true,
+  "status": 200,
+  "body": {
+    "ok": true,
+    "data": {
+      "claimable": false,
+      "streak": 3,
+      "best": 3,
+      "next_streak": 4,
+      "next_reward": { "coins": 125, "gems": 1 },
+      "ladder_index": 3,
+      "next_claim_in": 61200,
+      "dispensers": {
+        "free_chest": { "ready": true, "ready_in": 0 }
+      },
+      "reward": { "coins": 100 },
+      "missing": []
+    },
+    "server_time": 1767225600,
+    "state_version": 7
+  }
+}

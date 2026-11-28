@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.tmp/
+.luau-cache/
+luau-*/
+node_modules/
+.DS_Store
+Thumbs.db
+*.exe
+*.zip

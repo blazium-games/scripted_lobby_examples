@@ -1,0 +1,6 @@
+{
+  "data": {
+    "read": ["lobby", "user"],
+    "write": ["lobby", "user"]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_note": "A call the engine refused before sending anything. It is RAISED as a table (catch it with pcall), and the callback is not called. code is one of http_disabled, not_declared, bad_value, over_plan_limit, rate_limited, feature_disabled, busy, not_available.",
+  "raised": {
+    "ok": false,
+    "code": "not_declared",
+    "message": "host is not in the manifest allow list"
+  }
+}

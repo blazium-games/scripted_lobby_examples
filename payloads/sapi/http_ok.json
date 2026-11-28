@@ -1,0 +1,8 @@
+{
+  "_note": "The table the system.http_request callback receives. body is the raw text. json is the parsed body and is present only when the answer is JSON. error and message are absent on success.",
+  "ok": true,
+  "status": 200,
+  "headers": { "content-type": "application/json" },
+  "body": "{\"tip\":\"Use the bridge.\"}",
+  "json": { "tip": "Use the bridge." }
+}

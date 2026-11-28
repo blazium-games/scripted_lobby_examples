@@ -1,0 +1,18 @@
+{
+  "_note": "The lobby-rpc recipe. request_body is what lobby.call(lobby_id, \"announce\", body) sends from the Scripted API; the handler receives it as a table. A reply is whatever the handler returns. A refusal is the table raised with error(). An unknown name answers 404 unknown_rpc.",
+  "request_body": { "text": "Server restarting soon" },
+  "reply": { "delivered_to": 4 },
+  "refusal": {
+    "raised_by_handler": { "code": "bad_text", "message": "text must be 1 to 200 characters" },
+    "http_status": 400
+  },
+  "unknown_name": {
+    "http_status": 404,
+    "code": "unknown_rpc",
+    "message": "this lobby does not answer nope"
+  },
+  "script_error": {
+    "http_status": 500,
+    "code": "script_error"
+  }
+}

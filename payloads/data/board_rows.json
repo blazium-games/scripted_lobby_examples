@@ -1,0 +1,15 @@
+{
+  "_note": "Row tables returned by board(name):top(n), :around(user, n) and the two values of :rank(). rank starts at 1. user is a player id string.",
+  "top_3": [
+    { "rank": 1, "user": "player_a", "score": 12 },
+    { "rank": 2, "user": "player_b", "score": 9 },
+    { "rank": 3, "user": "player_c", "score": 9 }
+  ],
+  "around_me_n2": [
+    { "rank": 3, "user": "player_c", "score": 9 },
+    { "rank": 4, "user": "player_d", "score": 7 },
+    { "rank": 5, "user": "player_e", "score": 6 }
+  ],
+  "rank_returns": "local rank, score = wins:rank()   -- 4, 7. Both are nil when the player has no score yet.",
+  "count_returns": "local total = wins:count()   -- 5"
+}

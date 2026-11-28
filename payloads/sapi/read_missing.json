@@ -1,0 +1,7 @@
+{
+  "_note": "A key that was never written. ok is true and found is false; value is absent. Treat it as the default state.",
+  "ok": true,
+  "status": 200,
+  "found": false,
+  "body": { "found": false }
+}

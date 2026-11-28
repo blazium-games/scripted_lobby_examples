@@ -1,0 +1,18 @@
+{
+  "_note": "client_sends is the envelope payload of op game_action (at most 8 KiB, action_id at most 64 characters). lua_args is the third argument of on_action(peer, lobby, args). Actions run only while the lobby is in_game, except start_game.",
+  "client_sends": {
+    "action_id": "post_note",
+    "params": { "text": "hi", "count": 2, "pinned": true }
+  },
+  "lua_args": {
+    "action_id": "post_note",
+    "params": { "text": "hi", "count": 2, "pinned": true }
+  },
+  "gate": {
+    "_can_peer_action(peer, lobby, action_id)": "runs first and receives only the id string",
+    "true": "approved",
+    "false or nil": "ACTION_NOT_ALLOWED",
+    "{ error, code }": "refused with that text and code",
+    "absent": "only the engine's registered ids (move, attack, use_item) continue"
+  }
+}

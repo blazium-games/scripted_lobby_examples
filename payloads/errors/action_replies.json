@@ -1,0 +1,42 @@
+{
+  "_note": "Replies to a game_action request. id is the request id. err.is_logical_error is true for refusals a client can show to a player. A script code is 32 letters, digits or underscores; the text is cut to 160 characters.",
+  "script_returned_table": {
+    "v": 1,
+    "id": "req-1",
+    "ok": true,
+    "err": null,
+    "payload": { "started": true }
+  },
+  "script_returned_error": {
+    "when": "on_action returned { error = \"text must be 1 to 140 characters\", code = \"bad_text\" }",
+    "v": 1,
+    "id": "req-2",
+    "ok": false,
+    "err": { "code": "bad_text", "msg": "text must be 1 to 140 characters", "is_logical_error": true },
+    "payload": null
+  },
+  "script_returned_error_without_code": {
+    "when": "on_action returned { error = \"nope\" }",
+    "err": { "code": "ACTION_FAILED", "msg": "nope", "is_logical_error": true }
+  },
+  "gate_refused_with_error": {
+    "when": "_can_peer_action returned { error = \"Only the host can do that\", code = \"not_host\" }",
+    "err": { "code": "not_host", "msg": "Only the host can do that", "is_logical_error": true }
+  },
+  "gate_returned_false": {
+    "err": { "code": "ACTION_NOT_ALLOWED", "msg": "Action not allowed by script validation", "is_logical_error": true }
+  },
+  "not_registered": {
+    "when": "no _can_peer_action approved it and the id is not move, attack or use_item",
+    "err": { "code": "ACTION_NOT_ALLOWED", "msg": "Action is not registered", "is_logical_error": true }
+  },
+  "lobby_not_in_game": {
+    "err": { "code": "NOT_IN_GAME", "msg": "Actions only allowed when lobby is in_game state", "is_logical_error": false }
+  },
+  "script_raised": {
+    "err": { "code": "SCRIPT_ERROR", "msg": "Script error", "is_logical_error": false }
+  },
+  "over_budget": {
+    "err": { "code": "SCRIPT_BUDGET_EXCEEDED", "msg": "Script exceeded its execution budget", "is_logical_error": false }
+  }
+}

@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LUAU_VERSION: "0.743"
+  # SHA-256 of luau-ubuntu.zip from the Luau 0.743 release. Update both lines together.
+  LUAU_UBUNTU_SHA256: "99d45afb4afaee00ba631c526c8e8c76c67b60f6f119953ce6409be6d6953663"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the JSON Schema checker
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Install Luau tools (${{ env.LUAU_VERSION }})
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/luau-lang/luau/releases/download/${LUAU_VERSION}/luau-ubuntu.zip" -o /tmp/luau-ubuntu.zip
+          echo "${LUAU_UBUNTU_SHA256}  /tmp/luau-ubuntu.zip" | sha256sum -c -
+          unzip -q -o /tmp/luau-ubuntu.zip -d /tmp/luau-bin
+          chmod +x /tmp/luau-bin/luau-analyze /tmp/luau-bin/luau-compile
+          echo "/tmp/luau-bin" >> "$GITHUB_PATH"
+
+      - name: Validate (Luau analyze and compile, schema, hooks, manifests, links, public scan)
+        # types/blazium_lobby.d.luau uses `declare` syntax, which luau-analyze 0.743 cannot read. It is excluded from
+        # analysis and checked for structure by validate.py. The .luaurc declares the same globals for the analyzer.
+        run: python3 scripts/validate.py
+
+      - name: Public safety scan
+        run: python3 scripts/scan_public.py

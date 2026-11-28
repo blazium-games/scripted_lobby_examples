@@ -1,0 +1,13 @@
+{
+  "_note": "A logic refused the request. The logic's error is body.error.key (and message plus any extra fields the logic added). r.code stays absent because the platform itself did not fail.",
+  "ok": false,
+  "status": 409,
+  "body": {
+    "ok": false,
+    "error": {
+      "key": "already_claimed",
+      "message": "today's reward was already claimed",
+      "next_claim_in": 61200
+    }
+  }
+}

@@ -1,0 +1,61 @@
+# Blazium Scripted Lobby Examples
+
+> Public, copy-and-adapt Luau packs, recipes, payload examples, a manifest schema and type definitions for Blazium scripted lobbies (`games_slobby`). Pack globals: system, data, board, config, secrets, sapi, _lobby_rpc_register, _lobby_get_current.
+
+## Core docs & agent rules
+
+- [README.md](README.md): Repository map, recipes list, Luau 0.743 checks, pinned engine commit, and the "not included" list.
+- [AGENTS.md](AGENTS.md): Rules for AI agents authoring lobby packs (callback table, budgets, manifest declarations, async results, decision checklist).
+- [CONTRIBUTING.md](CONTRIBUTING.md): PR checklist.
+- [SECURITY.md](SECURITY.md): Private vulnerability reporting policy.
+- [types/blazium_lobby.d.luau](types/blazium_lobby.d.luau): Luau type definitions for `luau-lsp`, with the engine commit they were read from.
+- [schema/blazium.schema.json](schema/blazium.schema.json): JSON Schema for `blazium.json` (`data`, `boards`, `uses`, `http`).
+
+## Base lobbies (`base/`)
+
+- [base/README.md](base/README.md): Three lobbies in front of the base Scripted API logics and the rules they share.
+- [base/hub/README.md](base/hub/README.md): `hub_status` from the stored daily and wheel state.
+- [base/daily/README.md](base/daily/README.md): `daily_claim`, `daily_dispenser`, `daily_state`.
+- [base/wheel/README.md](base/wheel/README.md): `wheel_spin`, `wheel_state`.
+
+## Payloads (`payloads/`)
+
+- [payloads/README.md](payloads/README.md): Where each example table comes from in the engine source.
+- [payloads/callbacks/on_action_args_nested.json](payloads/callbacks/on_action_args_nested.json): Nested params arrive as JSON strings.
+- [payloads/callbacks/can_peer_chat_args.json](payloads/callbacks/can_peer_chat_args.json): Chat message and `meta`.
+- [payloads/errors/action_replies.json](payloads/errors/action_replies.json): Replies and refusals for `game_action`.
+- [payloads/sapi/call_ok.json](payloads/sapi/call_ok.json): `sapi.call` result shapes (also `call_logic_error.json`, `call_platform_error.json`, `read_found.json`, `read_missing.json`).
+- [payloads/sapi/http_ok.json](payloads/sapi/http_ok.json): `system.http_request` result shapes (also `http_error.json`, `http_refused.json`).
+- [payloads/rpc/announce.json](payloads/rpc/announce.json): RPC body, reply and errors.
+- [payloads/data/board_rows.json](payloads/data/board_rows.json): Board row tables.
+
+## Recipes (`examples/`)
+
+- [examples/minimal-lobby/README.md](examples/minimal-lobby/README.md): Smallest pack.
+- [examples/join-gate/README.md](examples/join-gate/README.md): `_can_peer_join`.
+- [examples/chat-filter/README.md](examples/chat-filter/README.md): `_can_peer_chat`.
+- [examples/custom-actions/README.md](examples/custom-actions/README.md): `_can_peer_action` and `on_action`.
+- [examples/turn-based/README.md](examples/turn-based/README.md): `end_turn`, `rotate_turn_to`, `skip_turn`, `start_timer`.
+- [examples/host-change-and-leave/README.md](examples/host-change-and-leave/README.md): `_on_peer_leave` and `_on_host_changed`.
+- [examples/tick-timer/README.md](examples/tick-timer/README.md): `_on_lobby_tick` and timers.
+- [examples/lobby-data-scope/README.md](examples/lobby-data-scope/README.md): `data.lobby` and `data.user`.
+- [examples/boards/README.md](examples/boards/README.md): `board(name)`.
+- [examples/secrets-and-config/README.md](examples/secrets-and-config/README.md): `config.get` and `secrets.get`.
+- [examples/sapi-call-and-read/README.md](examples/sapi-call-and-read/README.md): `sapi.call` and `sapi.read`.
+- [examples/lobby-rpc/README.md](examples/lobby-rpc/README.md): `_lobby_rpc_register`.
+- [examples/host-apis/README.md](examples/host-apis/README.md): achievements, stats, events, analytics, presence.
+- [examples/outbound-http/README.md](examples/outbound-http/README.md): `system.http_request` with an allow list.
+- [examples/extend-base/README.md](examples/extend-base/README.md): A lobby guard around a base `daily` claim.
+
+## Platform Docs
+
+- [Scripted Lobbies](https://docs.blazium.games/docs/multiplayer#scripted-lobbies)
+- [Lobby Data](https://docs.blazium.games/docs/multiplayer#lobby-data)
+- [Scripted API Guide](https://docs.blazium.games/docs/scripted-api)
+- [Scripted API Reference](https://docs.blazium.games/docs/scripted-api-reference)
+- [Plan Limits](https://docs.blazium.games/docs/plans#lobby-limits)
+- [Progress, Stats and Events](https://docs.blazium.games/docs/progress)
+
+## Related Repository
+
+- [scripted_api_examples](https://github.com/blazium-games/scripted_api_examples): Scripted API logic packs and recipes (a separate repository).

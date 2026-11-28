@@ -1,0 +1,18 @@
+{
+  "_note": "A call that was sent but failed. error is one of dns_failed, blocked_address, timeout, too_large, redirect, tls_failed, unavailable, bad_url. status is 0 when no answer arrived. A non-2xx answer has ok false and no error: read status instead. The message text here is only an example.",
+  "transport_failure": {
+    "ok": false,
+    "status": 0,
+    "body": "",
+    "headers": {},
+    "error": "timeout",
+    "message": "the request took longer than the allowed time"
+  },
+  "http_404": {
+    "ok": false,
+    "status": 404,
+    "headers": { "content-type": "application/json" },
+    "body": "{\"error\":\"not_found\"}",
+    "json": { "error": "not_found" }
+  }
+}

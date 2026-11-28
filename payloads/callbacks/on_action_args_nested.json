@@ -1,0 +1,20 @@
+{
+  "_note": "Values in params that are objects or arrays reach on_action as JSON strings. Decode them with system.decode_json. Strings, numbers, booleans arrive as themselves and null arrives as nil.",
+  "client_sends": {
+    "action_id": "post_note",
+    "params": {
+      "text": "hi",
+      "style": { "color": "red" },
+      "tags": ["a", "b"]
+    }
+  },
+  "lua_args": {
+    "action_id": "post_note",
+    "params": {
+      "text": "hi",
+      "style": "{\"color\":\"red\"}",
+      "tags": "[\"a\",\"b\"]"
+    }
+  },
+  "decode": "local style = system.decode_json(args.params.style)  -- { color = \"red\" }"
+}

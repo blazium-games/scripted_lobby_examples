@@ -1,0 +1,13 @@
+{
+  "_note": "The platform refused before or instead of running a logic. The code is copied from body.error.code to r.code. Other platform codes include feature_disabled, bad_request and rate_limited. Which status goes with which code is the Scripted API's decision.",
+  "ok": false,
+  "status": 404,
+  "code": "unknown_logic",
+  "body": {
+    "ok": false,
+    "error": {
+      "code": "unknown_logic",
+      "message": "no logic named bonus"
+    }
+  }
+}

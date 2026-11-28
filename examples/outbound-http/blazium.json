@@ -1,0 +1,6 @@
+{
+  "uses": ["http"],
+  "http": {
+    "allow": ["api.example.invalid"]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "languageMode": "nonstrict",
+  "lint": {
+    "FunctionUnused": false
+  },
+  "globals": [
+    "system",
+    "data",
+    "board",
+    "config",
+    "secrets",
+    "sapi",
+    "_lobby_rpc_register",
+    "_lobby_get_current"
+  ]
+}

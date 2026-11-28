@@ -1,0 +1,29 @@
+{
+  "_note": "client_sends is the payload of a chat message. lua_args is what _can_peer_chat(peer, lobby, msg, meta) receives. Nested values in meta arrive as nil. A message is at most 256 bytes and meta at most 2 KiB.",
+  "client_sends": {
+    "message": "hello there",
+    "meta": {
+      "channel": "all",
+      "emote": 3,
+      "loud": false,
+      "style": { "color": "red" }
+    }
+  },
+  "lua_args": {
+    "peer": "<User handle; peer:get_id() returns the player id>",
+    "lobby": "<Lobby handle>",
+    "msg": "hello there",
+    "meta": {
+      "channel": "all",
+      "emote": 3,
+      "loud": false,
+      "style": null
+    }
+  },
+  "return_values": {
+    "true": "message is delivered",
+    "false": "rejected (CHAT_REJECTED)",
+    "nil or any non-boolean": "rejected",
+    "script error": "delivered (the engine fails open here)"
+  }
+}
